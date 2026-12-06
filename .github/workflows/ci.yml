@@ -9,6 +9,20 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Setup clj-kondo
+      uses: DeLaGuardo/setup-clojure@13.7.0
+      with:
+        clj-kondo: 2026.10.26
+    # The files under resources/ are mustache templates, not Clojure.
+    - name: clj-kondo
+      run: clj-kondo --lint src scripts
+
   generate:
     # Generates a project from the template and checks that it builds, its
     # tests pass and both the uberjar and the shadow-cljs dev server serve

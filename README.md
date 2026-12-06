@@ -158,6 +158,8 @@ This needs [babashka](https://babashka.org). It installs the template, generates
 and the shadow-cljs dev server serve the pages. It uses ports 3000, 3100 and 9630 (and 8021 with `+test`).
 Note that `lein install` puts your local build into `~/.m2` under the version in `project.clj`.
 
+CI also lints the template's own code with `clj-kondo --lint src scripts` (config in `.clj-kondo/config.edn`).
+
 ## Requirements
 
 * JDK 21+ (required by shadow-cljs)
