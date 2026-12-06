@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- Dropped refactor-nrepl, which `+cider` used to add; clojure-lsp covers
+  most of what it was used for.
+  ([#191](https://github.com/reagent-project/reagent-template/issues/191))
+
 ### Changes
 
 - Clojure 1.12.8 and shadow-cljs 3.5.15. Clojure 1.12.8 fixes a
@@ -21,6 +27,13 @@
   refers Reagent's `atom`, and `foo-cljc`'s docstring is in the right place.
   The generated README has a section on editor setup and linting.
   ([#190](https://github.com/reagent-project/reagent-template/issues/190))
+- Generated projects always include cider-nrepl in the `:dev` profile, so
+  CIDER, Calva and other nREPL clients can connect to
+  `npx shadow-cljs watch app` without extra setup. The `+cider` option is no
+  longer needed: passing it prints a warning and the project is generated as
+  without it. The generated README's "Editor setup" section now also covers
+  connecting CIDER and Calva to the REPL.
+  ([#191](https://github.com/reagent-project/reagent-template/issues/191))
 
 ## 1.0.0 (2026-11-18)
 
