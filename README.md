@@ -55,6 +55,12 @@ lein new reagent <name> +less
 
 The `+figwheel`, `+spec` and `+devcards` options were removed: generated projects always use shadow-cljs.
 
+### Editor setup
+
+Generated projects work with [clojure-lsp](https://clojure-lsp.io/) without extra configuration, and include a
+[clj-kondo](https://github.com/clj-kondo/clj-kondo) config folder. The generated code lints clean and is formatted
+with the [cljfmt](https://github.com/weavejester/cljfmt) defaults. The generated README has the details.
+
 ### Development mode with [shadow-cljs](https://github.com/thheller/shadow-cljs)
 
 Projects use [shadow-cljs](https://github.com/thheller/shadow-cljs) with React 19 from npm.

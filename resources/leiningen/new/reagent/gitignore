@@ -16,3 +16,5 @@ pom.xml.asc
 /node_modules
 /.shadow-cljs/
 /resources/public/js/
+/.clj-kondo/.cache/
+/.lsp/.cache/

@@ -1,0 +1,6 @@
+;; clj-kondo configuration: https://github.com/clj-kondo/clj-kondo/blob/master/doc/config.md
+;;
+;; The generated code lints clean with the defaults. Configs exported by
+;; dependencies, such as Reagent's, are imported next to this file by
+;; clojure-lsp, or by the command in the README.
+{}

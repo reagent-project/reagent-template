@@ -75,8 +75,8 @@
 
                    :source-paths ["dev"]
 {{#less-or-sass-hook?}}
-                   :plugins [{{#less-hook?}}[deraen/lein-less4clj "0.8.0"]{{/less-hook?}}{{#sass-hook?}}
-                             [deraen/lein-sass4clj "0.7.0"]{{/sass-hook?}}]
+                   :plugins [{{#less-hook?}}[deraen/lein-less4clj "0.8.0"]{{/less-hook?}}{{#less-and-sass-hook?}}
+                             {{/less-and-sass-hook?}}{{#sass-hook?}}[deraen/lein-sass4clj "0.7.0"]{{/sass-hook?}}]
 {{/less-or-sass-hook?}}
 
                    :injections [(require 'pjstadig.humane-test-output)
