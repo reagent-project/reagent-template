@@ -4,7 +4,7 @@
   :license {:name "Eclipse Public License"
             :url "http://www.eclipse.org/legal/epl-v10.html"}
 
-  :dependencies [[org.clojure/clojure "1.12.6"]
+  :dependencies [[org.clojure/clojure "1.12.8"]
                  [ring-server "0.5.0"]
                  [reagent "2.0.1"]
                  [reagent-utils "0.3.8"]
@@ -58,7 +58,7 @@
 {{/sass-hook?}}
 
   :profiles {:dev {:repl-options {:init-ns {{project-ns}}.repl}
-                   :dependencies [[thheller/shadow-cljs "3.5.14"]
+                   :dependencies [[thheller/shadow-cljs "3.5.15"]
                                   [binaryage/devtools "1.0.7"]
                                   [ring/ring-mock "0.6.2"]
                                   [ring/ring-devel "1.15.6"]
