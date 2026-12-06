@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changes
+
+- Clojure 1.12.8 and shadow-cljs 3.5.15. Clojure 1.12.7 and 1.12.8 fix a
+  deserialization security issue
+  ([GHSA-x4c4-68gp-vrhc](https://github.com/clojure/clojure/security/advisories/GHSA-x4c4-68gp-vrhc)):
+  deserializing Clojure functions now throws unless the
+  `clojure.deserialize.code` system property (or `*deserialize-code*`)
+  allows it.
+
 ## 1.0.0 (2026-11-18)
 
 The first release since 0.10.57 (June 2022). Generated projects now use
