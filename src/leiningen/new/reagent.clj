@@ -7,12 +7,16 @@
 
 (def render (renderer "reagent"))
 
-(def valid-opts ["+test" "+less" "+sass" "+cider" "-clerk"])
+(def valid-opts ["+test" "+less" "+sass" "-clerk"])
 
 (def removed-opts
   {"+figwheel" "Figwheel support was removed, projects now always use shadow-cljs."
    "+spec" "speclj support was removed, use +test for cljs.test with shadow-cljs."
    "+devcards" "Devcards support was removed."})
+
+;; Options that are no longer needed: they print a warning and are otherwise ignored.
+(def ignored-opts
+  {"+cider" "The +cider option is no longer needed and is ignored, projects now always include cider-nrepl."})
 
 (defn less? [opts]
   (some #{"+less"} opts))
@@ -23,14 +27,11 @@
 (defn test? [opts]
   (some #{"+test"} opts))
 
-(defn cider? [opts]
-  (some #{"+cider"} opts))
-
 (defn clerk? [opts]
   (not (some #{"-clerk"} opts)))
 
 (defn validate-opts [opts]
-  (let [invalid-opts (remove (set valid-opts) opts)]
+  (let [invalid-opts (remove (some-fn (set valid-opts) ignored-opts) opts)]
     (when (seq invalid-opts)
       (str "invalid options supplied: " (string/join " " invalid-opts)
            (some->> (keep removed-opts invalid-opts)
@@ -57,8 +58,6 @@
 
    :less-and-sass-hook?
    (fn [block] (if (and (less? opts) (sass? opts)) (str block "") ""))
-
-   :cider-hook? (fn [block] (if (cider? opts) (str block "") ""))
 
    :clerk-hook? (fn [block] (if (clerk? opts) (str block "") ""))})
 
@@ -100,4 +99,7 @@
   (main/info "Generating fresh 'lein new' Reagent project.")
   (if-let [error (validate-opts opts)]
     (println error)
-    (apply ->files (format-files-args name opts))))
+    (do
+      (doseq [warning (keep ignored-opts (distinct opts))]
+        (main/warn "WARNING:" warning))
+      (apply ->files (format-files-args name opts)))))

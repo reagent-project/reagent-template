@@ -37,15 +37,6 @@ Tests run in the browser with the shadow-cljs [`:browser-test`](https://shadow-c
 target (`npx shadow-cljs watch test`, then open [http://localhost:8021](http://localhost:8021)), or once in headless Chrome
 with [Karma](https://karma-runner.github.io/) using `npm test`.
 
-To add [CIDER](https://github.com/clojure-emacs/cider) support, use the `+cider` flag:
-
-```
-lein new reagent <name> +cider
-```
-This adds cider-nrepl and refactor-nrepl to the `:dev` profile. shadow-cljs loads their middleware into its
-nREPL server automatically, so you can run `npx shadow-cljs watch app` and connect with `M-x cider-connect-cljs`
-(REPL type `shadow`, build `:app`). The generated README has the details.
-
 To add  [less](https://github.com/Deraen/less4clj)/[sass](https://github.com/Deraen/sass4clj) support
 use `+less` or `+sass` flags:
 
@@ -54,12 +45,18 @@ lein new reagent <name> +less
 ```
 
 The `+figwheel`, `+spec` and `+devcards` options were removed: generated projects always use shadow-cljs.
+The `+cider` option is no longer needed, since cider-nrepl is always included: passing it prints a warning and is otherwise ignored.
 
 ### Editor setup
 
 Generated projects work with [clojure-lsp](https://clojure-lsp.io/) without extra configuration, and include a
 [clj-kondo](https://github.com/clj-kondo/clj-kondo) config folder. The generated code lints clean and is formatted
-with the [cljfmt](https://github.com/weavejester/cljfmt) defaults. The generated README has the details.
+with the [cljfmt](https://github.com/weavejester/cljfmt) defaults.
+
+Generated projects also include [cider-nrepl](https://github.com/clojure-emacs/cider-nrepl) in the `:dev` profile.
+shadow-cljs loads its middleware into its nREPL server automatically, so you can run `npx shadow-cljs watch app`
+and connect with CIDER (`M-x cider-connect-cljs`, REPL type `shadow`, build `:app`), Calva or another nREPL
+client. The generated README has the details.
 
 ### Development mode with [shadow-cljs](https://github.com/thheller/shadow-cljs)
 
@@ -136,7 +133,6 @@ The template supports the following options:
 * `+test` - ClojureScript testing support (shadow-cljs `:browser-test` and Karma)
 * `+less` - use [less](https://github.com/Deraen/less4clj) for compiling Less CSS files
 * `+sass` - use [sass](https://github.com/Deraen/sass4clj) for compiling Sass/Scss CSS files
-* `+cider` - add [CIDER](https://github.com/clojure-emacs/cider) support
 * `-clerk` - do not add [Clerk](https://github.com/PEZ/clerk) support
 
 ## Contributing & Customizing

@@ -64,11 +64,8 @@
                                   [ring/ring-devel "1.15.6"]
                                   [prone "2021-04-23"]
                                   [nrepl "1.8.0"]
-                                  {{#cider-hook?}}
-                                  ;; shadow-cljs adds the CIDER middleware to its nREPL server when these are on the classpath
+                                  ;; shadow-cljs adds the cider-nrepl middleware to its nREPL server when it's on the classpath
                                   [cider/cider-nrepl "0.64.1"]
-                                  [refactor-nrepl "3.16.0"]
-                                  {{/cider-hook?}}
                                   [pjstadig/humane-test-output "0.11.0"]{{#less-or-sass-hook?}}
                                   ;; To silence warnings from less4clj/sass4clj dependencies about missing logger implementation
                                   [org.slf4j/slf4j-nop "2.0.20"]{{/less-or-sass-hook?}}]
