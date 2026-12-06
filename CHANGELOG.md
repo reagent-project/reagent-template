@@ -10,6 +10,9 @@
   replacing the fix in 1.12.7: deserializing Clojure functions now throws
   unless the `clojure.deserialize.code` system property (or
   `*deserialize-code*`) allows it.
+- The handler uses plain `site-defaults` again, with session and
+  anti-forgery middleware. shadow-cljs 3.5.15 (shadow-http 0.1.22) can send
+  `Set-Cookie` as a list, so the 1.0.0 workaround is no longer needed.
 
 ## 1.0.0 (2026-11-18)
 
