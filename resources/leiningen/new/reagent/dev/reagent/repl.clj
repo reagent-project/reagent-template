@@ -1,7 +1,10 @@
 (ns {{project-ns}}.repl
-  (:use {{project-ns}}.handler
-        ring.server.standalone
-        [ring.middleware file-info file]))
+  (:require
+   [{{project-ns}}.handler :refer [app]]
+   [ring.middleware.content-type :refer [wrap-content-type]]
+   [ring.middleware.file :refer [wrap-file]]
+   [ring.middleware.not-modified :refer [wrap-not-modified]]
+   [ring.server.standalone :refer [serve]]))
 
 (defonce server (atom nil))
 
@@ -13,8 +16,9 @@
   (-> #'app
       ; Makes static assets in $PROJECT_DIR/resources/public/ available.
       (wrap-file "resources")
-      ; Content-Type, Content-Length, and Last Modified headers for files in body
-      (wrap-file-info)))
+      ; Content-Type header, and 304 responses for files that haven't changed
+      (wrap-content-type)
+      (wrap-not-modified)))
 
 (defn start-server
   "used for starting the server in development mode from REPL"

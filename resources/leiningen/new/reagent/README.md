@@ -142,6 +142,32 @@ This compiles the `:ci` build and runs `karma start --single-run`. Karma needs C
 Chromium installed; set `CHROME_BIN` if it isn't found automatically.
 {{/test-hook?}}
 
+## Editor setup and linting
+
+The project is set up for [clojure-lsp](https://clojure-lsp.io/), which most editors use for
+Clojure (VS Code with Calva, Emacs, Vim, IntelliJ with the clojure-lsp plugin). It reads the
+classpath from `project.clj` and `shadow-cljs.edn`, so it finds the `dev` and test source
+folders without extra configuration. It lints with [clj-kondo](https://github.com/clj-kondo/clj-kondo)
+(configured in `.clj-kondo/config.edn`) and formats with [cljfmt](https://github.com/weavejester/cljfmt)
+using its default style.
+
+Some libraries, such as Reagent, ship clj-kondo configuration for their macros. clojure-lsp
+copies it into `.clj-kondo/imports/` when it starts. To do the same with the clj-kondo command line tool, run:
+
+```
+clj-kondo --copy-configs --dependencies --lint "$(lein classpath)"
+```
+
+To lint and check formatting from the command line:
+
+```
+clj-kondo --lint src dev{{#test-hook?}} test{{/test-hook?}}
+cljfmt check
+```
+
+`cljfmt fix` reformats the files. The `.cache` folders under `.clj-kondo/` and `.lsp/` are
+ignored by git. Commit the rest, including the imported configs, so everyone lints the same way.
+
 ## Building for release
 
 ```

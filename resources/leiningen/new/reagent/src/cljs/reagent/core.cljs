@@ -1,10 +1,10 @@
 (ns {{project-ns}}.core
-  (:require
-   [reagent.core :as reagent :refer [atom]]
+  (:require{{#clerk-hook?}}
+   [reagent.core :as reagent]{{/clerk-hook?}}
    [reagent.dom.client :as rdomc]
    [reagent.session :as session]
-   [reitit.frontend :as reitit]
-   {{#clerk-hook?}}[clerk.core :as clerk]{{/clerk-hook?}}
+   [reitit.frontend :as reitit]{{#clerk-hook?}}
+   [clerk.core :as clerk]{{/clerk-hook?}}
    [accountant.core :as accountant]))
 
 ;; -------------------------
@@ -34,8 +34,6 @@
       [:li [:a {:href (path-for :items)} "Items of {{name}}"]]
       [:li [:a {:href "/broken/link"} "Broken link"]]]]))
 
-
-
 (defn items-page []
   (fn []
     [:span.main
@@ -45,7 +43,6 @@
                   [:a {:href (path-for :item {:item-id item-id})} "Item: " item-id]])
                (range 1 60))]]))
 
-
 (defn item-page []
   (fn []
     (let [routing-data (session/get :route)
@@ -54,11 +51,9 @@
        [:h1 (str "Item " item " of {{name}}")]
        [:p [:a {:href (path-for :items)} "Back to the list of items"]]])))
 
-
 (defn about-page []
   (fn [] [:span.main
           [:h1 "About {{name}}"]]))
-
 
 ;; -------------------------
 ;; Translate routes -> page components
@@ -69,7 +64,6 @@
     :about #'about-page
     :items #'items-page
     :item #'item-page))
-
 
 ;; -------------------------
 ;; Page mounting component
@@ -110,10 +104,8 @@
         (reagent/after-render clerk/after-render!)
         {{/clerk-hook?}}
         (session/put! :route {:current-page (page-for current-page)
-                              :route-params route-params})
-        {{#clerk-hook?}}
-        (clerk/navigate-page! path)
-        {{/clerk-hook?}}))
+                              :route-params route-params}){{#clerk-hook?}}
+        (clerk/navigate-page! path){{/clerk-hook?}}))
     :path-exists?
     (fn [path]
       (boolean (reitit/match-by-path router path)))})

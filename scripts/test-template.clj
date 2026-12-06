@@ -6,7 +6,7 @@
 ;;   scripts/test-template.clj +test +sass
 ;;
 ;; The project is generated under target/generated/. Needs babashka, lein,
-;; JDK 21+ and Node.js; +test also needs Chrome for Karma.
+;; JDK 21+, Node.js, clj-kondo and cljfmt; +test also needs Chrome for Karma.
 (ns test-template
   (:require [babashka.fs :as fs]
             [babashka.http-client :as http]
@@ -93,6 +93,11 @@
              "--template-version" version "--" opts)
       (when-not (fs/exists? (fs/path dir "project.clj"))
         (throw (ex-info "lein new did not generate a project" {}))))
+
+    (group "clj-kondo and cljfmt"
+      (let [paths (filterv #(fs/exists? (fs/path dir %)) ["src" "dev" "test"])]
+        (apply run dir "clj-kondo" "--fail-level" "warning" "--lint" paths)
+        (apply run dir "cljfmt" "check" "project.clj" "shadow-cljs.edn" paths)))
 
     (group "npm install"
       (run dir "npm" "install" "--no-audit" "--no-fund"))

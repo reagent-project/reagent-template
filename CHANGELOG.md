@@ -13,6 +13,14 @@
 - The handler uses plain `site-defaults` again, with session and
   anti-forgery middleware. shadow-cljs 3.5.15 (shadow-http 0.1.22) can send
   `Set-Cookie` as a list, so the 1.0.0 workaround is no longer needed.
+- Generated projects include a `.clj-kondo/config.edn` and ignore the
+  clj-kondo and clojure-lsp caches. The generated code now lints clean with
+  clj-kondo and is formatted with the cljfmt defaults: `repl.clj` uses
+  `:require` instead of `:use` and replaces the deprecated `wrap-file-info`
+  with `wrap-content-type` and `wrap-not-modified`, `core.cljs` no longer
+  refers Reagent's `atom`, and `foo-cljc`'s docstring is in the right place.
+  The generated README has a section on editor setup and linting.
+  ([#190](https://github.com/reagent-project/reagent-template/issues/190))
 
 ## 1.0.0 (2026-11-18)
 

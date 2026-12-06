@@ -24,9 +24,9 @@ jobs:
       run: clj-kondo --lint src scripts
 
   generate:
-    # Generates a project from the template and checks that it builds, its
-    # tests pass and both the uberjar and the shadow-cljs dev server serve
-    # the pages. See scripts/test-template.clj.
+    # Generates a project from the template and checks that it lints clean
+    # and is formatted, builds, its tests pass and both the uberjar and the
+    # shadow-cljs dev server serve the pages. See scripts/test-template.clj.
     strategy:
       fail-fast: false
       matrix:
@@ -72,6 +72,8 @@ jobs:
         # 2.13.x tags on the GitHub mirror have a stale bin/lein (2.12.1-SNAPSHOT)
         lein: 2.12.0
         bb: 1.13.229
+        clj-kondo: 2026.10.26
+        cljfmt: 0.16.6
     - name: Setup Node.js
       uses: actions/setup-node@v7
       with:

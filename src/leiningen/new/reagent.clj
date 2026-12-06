@@ -55,6 +55,9 @@
    :less-or-sass-hook?
    (fn [block] (if (or (less? opts) (sass? opts)) (str block "") ""))
 
+   :less-and-sass-hook?
+   (fn [block] (if (and (less? opts) (sass? opts)) (str block "") ""))
+
    :cider-hook? (fn [block] (if (cider? opts) (str block "") ""))
 
    :clerk-hook? (fn [block] (if (clerk? opts) (str block "") ""))})
@@ -74,7 +77,8 @@
               ["src/cljc/{{sanitized}}/util.cljc" (render "src/cljc/reagent/util.cljc" data)]
               #_["LICENSE" (render "LICENSE" data)]
               ["README.md" (render "README.md" data)]
-              [".gitignore" (render "gitignore" data)]]
+              [".gitignore" (render "gitignore" data)]
+              [".clj-kondo/config.edn" (render "clj-kondo/config.edn" data)]]
         args (if (test? opts)
                (conj args
                      ["test/cljs/{{sanitized}}/core_test.cljs" (render "test/cljs/reagent/core_test.cljs" data)]
