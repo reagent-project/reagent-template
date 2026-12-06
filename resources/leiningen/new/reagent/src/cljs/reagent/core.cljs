@@ -1,10 +1,14 @@
 (ns {{project-ns}}.core
-  (:require{{#clerk-hook?}}
-   [reagent.core :as reagent]{{/clerk-hook?}}
+  (:require
+   {{#clerk-hook?}}
+   [reagent.core :as reagent]
+   {{/clerk-hook?}}
    [reagent.dom.client :as rdomc]
    [reagent.session :as session]
-   [reitit.frontend :as reitit]{{#clerk-hook?}}
-   [clerk.core :as clerk]{{/clerk-hook?}}
+   [reitit.frontend :as reitit]
+   {{#clerk-hook?}}
+   [clerk.core :as clerk]
+   {{/clerk-hook?}}
    [accountant.core :as accountant]))
 
 ;; -------------------------
