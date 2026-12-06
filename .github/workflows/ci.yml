@@ -41,6 +41,8 @@ jobs:
             options: "+less"
           - id: sass
             options: "+sass"
+          - id: less-sass
+            options: "+less +sass"
           - id: no-clerk
             options: "-clerk"
 

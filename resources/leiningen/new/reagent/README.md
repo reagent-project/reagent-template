@@ -152,7 +152,8 @@ folders without extra configuration. It lints with [clj-kondo](https://github.co
 using its default style.
 
 Some libraries, such as Reagent, ship clj-kondo configuration for their macros. clojure-lsp
-copies it into `.clj-kondo/imports/` when it starts. To do the same with the clj-kondo command line tool, run:
+copies it into `.clj-kondo/imports/` when it starts. To do the same with the clj-kondo
+command line tool, run:
 
 ```
 clj-kondo --copy-configs --dependencies --lint "$(lein classpath)"
@@ -162,10 +163,11 @@ To lint and check formatting from the command line:
 
 ```
 clj-kondo --lint src dev{{#test-hook?}} test{{/test-hook?}}
-cljfmt check
+cljfmt check project.clj shadow-cljs.edn src dev{{#test-hook?}} test{{/test-hook?}}
 ```
 
-`cljfmt fix` reformats the files. The `.cache` folders under `.clj-kondo/` and `.lsp/` are
+`cljfmt fix` with the same paths reformats the files. Without paths, cljfmt only checks
+`src`, `test` and `project.clj`. The `.cache` folders under `.clj-kondo/` and `.lsp/` are
 ignored by git. Commit the rest, including the imported configs, so everyone lints the same way.
 
 ## Building for release
