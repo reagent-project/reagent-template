@@ -1,12 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### Breaking changes
-
-- Dropped refactor-nrepl, which `+cider` used to add; clojure-lsp covers
-  most of what it was used for.
-  ([#191](https://github.com/reagent-project/reagent-template/issues/191))
+## 1.1.0 (2026-12-06)
 
 ### Changes
 
@@ -33,6 +27,9 @@
   longer needed: passing it prints a warning and the project is generated as
   without it. The generated README's "Editor setup" section now also covers
   connecting CIDER and Calva to the REPL.
+  ([#191](https://github.com/reagent-project/reagent-template/issues/191))
+- `+cider` no longer adds refactor-nrepl; clojure-lsp covers most of what it
+  was used for.
   ([#191](https://github.com/reagent-project/reagent-template/issues/191))
 
 ## 1.0.0 (2026-11-18)
