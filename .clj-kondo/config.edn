@@ -1,0 +1,4 @@
+{:config-in-ns
+ ;; scripts/test-template.clj is run as an executable babashka script, so its
+ ;; file name doesn't follow the namespace.
+ {test-template {:linters {:namespace-name-mismatch {:level :off}}}}}
